@@ -5,7 +5,19 @@
   "projects": {
     "Final-Project": {
       "projectType": "application",
-      "schematics": {},
+      "schematics": {
+        "@schematics/angular:component": {
+          "type": "component"
+        },
+        "@schematics/angular:service": {
+          "type": "service"
+        },
+        "@schematics/angular:directive": {
+          "type": "directive"
+        }
+        
+
+      },
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
@@ -25,6 +37,12 @@
               }
             ],
             "styles": [
+  "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
+  "node_modules/ngx-owl-carousel-o/lib/styles/prebuilt-themes/owl.carousel.min.css",
+      "node_modules/ngx-spinner/animations/ball-scale-multiple.css", 
+      "node_modules/ngx-spinner/animations/ball-square-spin.css", 
+      "node_modules/ngx-spinner/animations/ball-atom.css", 
+
               "src/styles.css"
             ],
             "server": "src/main.server.ts",
@@ -32,6 +50,7 @@
             "ssr": {
               "entry": "src/server.ts"
             }
+            
           },
           "configurations": {
             "production": {

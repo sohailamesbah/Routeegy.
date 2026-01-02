@@ -1,0 +1,39 @@
+:root {
+  --main-color: #0aad0a;
+  --light-color: #f0f3f2;
+  --shadow: rgba(145, 158, 171, 0.2) 0px 2px 4px -1px,
+    rgba(145, 158, 171, 0.14) 0px 4px 5px 0px,
+    rgba(145, 158, 171, 0.12) 0px 1px 10px 0px;
+  --font-family: "Encode Sans Expanded", sans-serif;
+  --rating-color: #ffc908;
+}
+
+
+
+
+
+
+@theme {
+  --color-main-100: #ede9fe; 
+  --color-main-200: #ddd6fe;
+  --color-main-300: #c4b5fd;
+  --color-main-400: #a78bfa;
+  --color-main-500: #8b5cf6; 
+  --color-main-600: #7c3aed; 
+  --color-main-700: #6d28d9;
+  --color-main-800: #5b21b6;
+  --color-main-900: #4c1d95;
+  
+  --color-light: #f8fafc;
+  --shadow-main: 0 10px 15px -3px rgba(139, 92, 246, 0.1), 0 4px 6px -2px rgba(139, 92, 246, 0.05);
+  --font-family-main: 'Inter', sans-serif; 
+}
+
+
+
+
+body{
+  font-family: var(--font-family-main);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));

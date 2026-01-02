@@ -1,0 +1,66 @@
+
+
+
+<form [formGroup]="registerForm" class="max-w-2xl mx-auto bg-white p-8 md:p-12 rounded-[2.5rem] shadow-2xl shadow-main-100 border border-main-50">
+  
+  <h2 class="text-3xl font-black text-gray-900 mb-8 text-center uppercase tracking-tighter">
+    Create <span class="text-main-500">Account</span>
+  </h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2">
+    
+    <div class="md:col-span-2">
+      <app-auth-input formControlName="name" [label]="'User Name'" [type]="'text'" [id]="'userName'" [control]="registerForm.get('name')" />
+    </div>
+    
+    <div class="md:col-span-2">
+      <app-auth-input formControlName="email" [label]="'User Email'" [type]="'email'" [id]="'userEmail'" [control]="registerForm.get('email')" />
+    </div>
+
+    <div class="relative">
+      <app-auth-input formControlName="password" [label]="'User Password'" [type]="isShowPasswordd ? 'text' : 'password'" [id]="'userPassword'" [control]="registerForm.get('password')" />
+      
+      <button (click)="isShowPasswordd = !isShowPasswordd" type="button" class="absolute right-4 top-6 cursor-pointer text-gray-400 hover:text-main-500 z-10">
+        @if (!isShowPasswordd) {
+          <i class="fas fa-eye"></i>
+        } @else {
+          <i class="fas fa-eye-slash"></i>
+        }
+      </button>
+    </div>
+
+    <div class="relative">
+      <app-auth-input formControlName="rePassword" [label]="'User rePassword'" [type]="isShowPasswordd ? 'text' : 'password'" [id]="'userPasswordConfirm'" [control]="registerForm.get('rePassword')" [group]="registerForm" />
+    </div>
+
+    <div class="md:col-span-2">
+      <app-auth-input formControlName="phone" [label]="'User phone'" [type]="'tel'" [id]="'userphone'" [control]="registerForm.get('phone')" />
+    </div>
+
+  </div>
+
+  <div class="mt-6">
+    @if(successMessage){
+      <div class="bg-green-50 border-l-4 border-green-500 text-green-700 p-4 rounded-lg mb-4" role="alert">
+        <p class="font-bold">{{successMessage}}</p>
+        <p class="text-sm">You Will Be Redirected in {{redirectCounter}} Seconds ...</p>
+      </div>
+    }
+
+    @if(errorMessgae){
+      <div class="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 rounded-lg" role="alert">
+        <p class="font-bold">{{errorMessgae}}</p>
+      </div>
+    }
+  </div>
+
+  <div class="my-10">
+    <button type="submit" [disabled]="isLoading" (click)="submitData()" class="btn-main w-full py-4 shadow-lg shadow-main-200 uppercase tracking-widest text-xs font-black flex justify-center items-center gap-2">
+      Register
+      @if(isLoading){
+        <i class="fas fa-spinner fa-spin"></i>
+      }
+    </button>
+  </div>
+
+</form>

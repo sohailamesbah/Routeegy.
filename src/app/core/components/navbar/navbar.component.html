@@ -1,0 +1,76 @@
+
+<nav class=" fixed w-[95%] left-1/2 -translate-x-1/2 z-40 top-4 bg-white/70 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl transition-all duration-500 ">
+  
+  <input type="checkbox" id="menu-toggle" class="hidden peer">
+
+  <div class="max-w-7xl flex items-center justify-between mx-auto p-3 lg:px-8">
+    
+    <a routerLink="/home" class="flex items-center gap-2 group z-50">
+        <div class="p-2 bg-main-500 rounded-xl group-hover:rotate-12 transition-transform">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+        </div>
+        <span class="text-xl font-black tracking-tighter text-gray-800">FRESH<span class="text-main-500">CART</span></span>
+    </a>
+
+
+    <div class="hidden md:flex items-center gap-1">
+        @if (islogin) {
+          <a routerLink="/home" routerLinkActive="active-link" class="nav-btn">Home</a>
+          <a routerLink="/products" routerLinkActive="active-link" class="nav-btn">Products</a>
+          <a routerLink="/categories" routerLinkActive="active-link" class="nav-btn">Categories</a>
+          <a routerLink="/brands" routerLinkActive="active-link" class="nav-btn">Brands</a>
+          <a routerLink="/wishlist" routerLinkActive="active-link" class="nav-btn" >Wishlist</a>
+        }
+    </div>
+
+    <div class="flex items-center gap-3 z-50">
+  @if (islogin) {
+            <a routerLink="/cart" routerLinkActive="bg-main-500 !text-white" class="hidden md:flex relative p-2.5 text-gray-600 bg-gray-100 rounded-full hover:bg-main-100 transition-all">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                @if (cartServices.numOfCartItems | async) {
+                    <span class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-main-500 text-2xs font-bold text-white border-2 border-white">
+                        {{cartServices.numOfCartItems | async}}
+                    </span>
+                }
+            </a>
+            <button (click)="logOut()" class="hidden md:block text-sm font-semibold text-gray-500 hover:text-red-500 transition-colors ml-2">Logout</button>
+        } @else {
+            <div class="hidden md:flex gap-2">
+              <a routerLink="/login" routerLinkActive="active-link" class="nav-btn text-sm font-bold text-gray-700 px-4">Login</a>
+              <a routerLink="/register" routerLinkActive="active-link" class="nav-btn text-sm">Register</a>
+            </div>
+        }
+
+        <label for="menu-toggle" class="md:hidden cursor-pointer p-2 text-gray-600 hover:bg-gray-100 rounded-xl transition-all">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
+        </label>
+    </div>
+  </div>
+
+  <div class="hidden peer-checked:block md:hidden border-t border-gray-100 bg-white/90 p-4 transition-all duration-300">
+    <div class="flex flex-col gap-2">
+      @if (islogin) {
+        <a routerLink="/home" class="text-main-600 p-3 hover:bg-main-50 rounded-xl  font-medium">Home</a>
+        <a routerLink="/products" class="text-main-600 p-3 hover:bg-main-50 rounded-xl  font-medium">Products</a>
+        <a routerLink="/categories" class=" text-main-600 p-3 hover:bg-main-50 rounded-xl  font-medium">Categories</a>
+        <a routerLink="/brands" class="text-main-600 p-3 hover:bg-main-50 rounded-xl  font-medium">Brands</a>
+        <a routerLink="/wishlist" class="text-main-600 p-3 hover:bg-main-50 rounded-xl  font-medium">Wishlist</a>
+        <a routerLink="/cart" class="p-3 bg-main-50 rounded-xl text-main-600 font-medium flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                 Cart
+            </div>
+            @if (cartServices.numOfCartItems | async; as count) {
+                <span class="bg-main-500 text-white text-xs px-2 py-0.5 rounded-full">{{ count }}</span>
+            }
+        </a>
+        
+        <button (click)="logOut()" class="text-left p-3 text-red-500 font-medium hover:bg-red-50 rounded-xl">Logout</button>
+      } @else {
+        <a routerLink="/login" class="p-3 hover:bg-main-50 rounded-xl text-gray-700 font-medium">Login</a>
+        <a routerLink="/register" class="p-3 hover:bg-main-50 rounded-xl text-gray-700 font-medium">Register</a>
+      }
+    </div>
+  </div>
+</nav>

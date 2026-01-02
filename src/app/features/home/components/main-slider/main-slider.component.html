@@ -1,0 +1,35 @@
+
+
+
+
+
+
+
+<div class="grid grid-cols-12 overflow-hidden shadow-sm">
+  
+  <div class="col-span-12 md:col-span-9">
+    @defer (on viewport) {
+      <owl-carousel-o [options]="customOptions">
+        <ng-template carouselSlide> <img class="w-full h-[300px] md:h-[400px] object-cover" src="images/img1.avif" alt=""> </ng-template>
+        <ng-template carouselSlide> <img class="w-full h-[300px] md:h-[400px] object-cover" src="images/img2.avif" alt=""> </ng-template>
+        <ng-template carouselSlide> <img class="w-full h-[300px] md:h-[400px] object-cover" src="images/img3.avif" alt=""> </ng-template>
+        <ng-template carouselSlide> <img class="w-full h-[300px] md:h-[400px] object-cover" src="images/img4.avif" alt=""> </ng-template>
+        <ng-template carouselSlide> <img class="w-full h-[300px] md:h-[400px] object-cover" src="images/img5.avif" alt=""> </ng-template>
+        <ng-template carouselSlide> <img class="w-full h-[300px] md:h-[400px] object-cover" src="images/img6.avif" alt=""> </ng-template>
+        <ng-template carouselSlide> <img class="w-full h-[300px] md:h-[400px] object-cover" src="images/img7.avif" alt=""> </ng-template>
+      </owl-carousel-o>
+    } @placeholder {
+      <div class="w-full h-[300px] md:h-[400px] bg-gray-200 animate-pulse"></div>
+    }
+  </div>
+
+  <div class="col-span-12 md:col-span-3 flex flex-row md:flex-col h-full">
+    <div class="w-1/2 md:w-full h-[150px] md:h-[200px]">
+      <img class="w-full h-full object-cover" src="images/slider-image-1.jpeg" alt="">
+    </div>
+    <div class="w-1/2 md:w-full h-[150px] md:h-[200px]">
+      <img class="w-full h-full object-cover" src="images/slider-image-2.jpeg" alt="">
+    </div>
+  </div>
+
+</div>

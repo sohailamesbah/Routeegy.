@@ -1,0 +1,45 @@
+<!-- <div class="relative inline-block text-left">
+  <button
+    (click)="toggleDropdown()"
+    type="button"
+    class="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white/50 px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm backdrop-blur-md hover:bg-gray-50 focus:outline-none transition-all duration-300 active:scale-95"
+  >
+    <span class="text-lg">🌐</span> 
+    <span class="uppercase font-bold text-xs tracking-widest">{{ currentLang }}</span>
+    
+    <svg 
+      class="h-4 w-4 transition-transform duration-300" 
+      [class.rotate-180]="isOpen()" 
+      fill="none" 
+      stroke="currentColor" 
+      viewBox="0 0 24 24"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </button>
+
+  @if (isOpen()) {
+    <div
+      class="absolute right-0 top-full mt-3 w-44 origin-top-right rounded-2xl bg-white shadow-[0_20px_50px_rgba(0,0,0,0.15)] ring-1 ring-black/5 z-[9999] overflow-hidden"
+    >
+      <div class="p-1.5 flex flex-col gap-1">
+        
+        <button (click)="changeLang('en')" class="group flex items-center w-full px-3 py-2.5 text-sm font-medium text-gray-600 hover:bg-main-50 hover:text-main-600 rounded-xl transition-all">
+          <span class="inline-block w-6 text-xs font-bold text-gray-400 group-hover:text-main-500 transition-colors">EN</span> 
+          <span>English</span>
+        </button>
+
+        <button (click)="changeLang('ar')" class="group flex items-center w-full px-3 py-2.5 text-sm font-medium text-gray-600 hover:bg-main-50 hover:text-main-600 rounded-xl transition-all">
+          <span class="inline-block w-6 text-xs font-bold text-gray-400 group-hover:text-main-500 transition-colors">AR</span> 
+          <span>العربية</span>
+        </button>
+
+        <button (click)="changeLang('fr')" class="group flex items-center w-full px-3 py-2.5 text-sm font-medium text-gray-600 hover:bg-main-50 hover:text-main-600 rounded-xl transition-all">
+          <span class="inline-block w-6 text-xs group-hover:scale-110 transition-transform">🇫🇷</span> 
+          <span>Français</span>
+        </button>
+        
+      </div>
+    </div>
+  }
+</div> -->

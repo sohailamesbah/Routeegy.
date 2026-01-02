@@ -1,0 +1,32 @@
+<section class="px-6 md:px-20 py-10 min-h-screen bg-[#fcfaff]">
+  <app-section-header [title]="'All Products'"/>
+
+  @if(!productsService.allProducts()){
+    <app-loading-spinner/>
+  } @else {
+
+    <div class="my-12 flex justify-center">
+       <input [(ngModel)]="searchText" (input)="page = 1" type="search" class="main-input shadow-2xl" placeholder="Search By Name Or Id ...">
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      @for (prod of (productsService.allProducts()! 
+            | filterItems : searchText : ['title', '_id'] 
+            | paginate: { itemsPerPage: limit, currentPage: page }); track prod._id) {
+        
+        <app-card-products [prod]="prod"/>
+
+      } @empty {
+        <div class="col-span-full text-center py-10 text-gray-400">
+          No products found for "{{searchText}}"
+        </div>
+      }
+    </div>
+
+    @if ((productsService.allProducts()! | filterItems : searchText : ['title', '_id']).length > 0) {
+      <div class="flex items-center justify-center mt-12">
+        <pagination-controls (pageChange)="pageChanged($event)" class="my-pagination"></pagination-controls>
+      </div>
+    }
+  }
+</section>

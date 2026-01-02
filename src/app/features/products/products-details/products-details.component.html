@@ -1,0 +1,112 @@
+
+
+
+
+@if (!productsService.productDetails) {
+<app-loading-spinner />
+} @else {
+
+<section class="text-gray-600 body-font overflow-hidden bg-[#fcfaff] min-h-screen pb-20">
+  <div class="container px-5 py-16 mx-auto">
+    <div class="lg:w-[90%] mx-auto flex flex-wrap bg-white p-8 rounded-[2.5rem] shadow-2xl shadow-main-100 border border-main-50">
+      
+      <div class="lg:w-1/2 w-full">
+        <div class="grid gap-4">
+          <div class="overflow-hidden rounded-3xl border border-main-100 bg-gray-50 aspect-square flex items-center justify-center">
+            <img #mainImage class="h-full w-full object-contain transition-transform duration-500 hover:scale-105" 
+                 [src]="productsService.productDetails.imageCover" alt="product cover">
+          </div>
+          
+          <div class="grid grid-cols-4 gap-4">
+            @for (image of productsService.productDetails.images; track $index) {
+              <div (click)="mainImage.src = image" 
+                   class="cursor-pointer overflow-hidden rounded-xl border-2 border-transparent hover:border-main-500 transition-all aspect-square bg-gray-50 flex items-center justify-center">
+                <img class="h-full w-full object-contain" [src]="image" alt="product gallery">
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:w-1/2 w-full lg:pl-12 lg:py-6 mt-10 lg:mt-0 flex flex-col justify-center">
+        
+        <span class="inline-block py-1 px-3 rounded-full bg-main-50 text-main-600 text-xs font-bold tracking-widest uppercase mb-4 w-fit">
+          {{productsService.productDetails.brand.name}}
+        </span>
+        
+        <h1 class="text-gray-900 text-4xl title-font font-black mb-4 leading-tight">
+          {{productsService.productDetails.title}}
+        </h1>
+        
+        <div class="flex items-center mb-6">
+          <div class="flex items-center bg-yellow-50 px-2 py-1 rounded-lg">
+            <i class="fas fa-star text-yellow-400 text-sm mr-1"></i>
+            <span class="text-gray-700 font-bold">{{productsService.productDetails.ratingsAverage}}</span>
+          </div>
+          <span class="text-gray-400 ml-3 text-sm font-medium">({{productsService.productDetails.ratingsQuantity}} Reviews)</span>
+        </div>
+
+        <p class="leading-relaxed text-gray-600 mb-8 border-l-4 border-main-200 pl-4 italic">
+          {{productsService.productDetails.description}}
+        </p>
+
+        <div class="flex items-center gap-4 p-4 rounded-2xl bg-gray-50 border border-gray-100 mb-8">
+            <img class="w-16 h-16 rounded-xl border bg-white object-contain" [src]="productsService.productDetails.brand.image" alt="">
+            <div>
+              <p class="text-xs text-gray-400 uppercase font-bold">Official Brand</p>
+              <p class="text-lg font-bold text-gray-800">{{productsService.productDetails.brand.name}}</p>
+            </div>
+        </div>
+
+       
+
+        <div class="flex items-center mt-10 gap-4">
+          <div class="flex flex-col">
+            <span class="text-gray-400 text-xs font-bold uppercase">Price</span>
+            <span class="text-3xl text-gray-900 font-black">{{productsService.productDetails.price}} <span class="text-main-500 text-xl">EGP</span></span>
+          </div>
+
+          <button class="ml-auto btn-main flex-1 py-4 rounded-2xl shadow-lg shadow-main-200 flex items-center justify-center gap-3 transition-all active:scale-95 group"
+          [disabled]="isLoading"
+        (click)="addToCart(productId)" 
+        >
+        @if (isLoading) {
+          <i class="fas fa-spinner fa-spin"></i>
+          <span class="text-sm font-bold tracking-wide">Processing...</span>
+        } @else {
+            
+            <i class="fas fa-shopping-basket text-sm group-hover/btn:-translate-y-1 transition-transform"></i>
+          <span class="text-sm font-bold tracking-wide">Add To Cart</span>
+
+            } 
+          </button>
+
+
+          @if (productsService.productDetails) {
+  <button
+    (click)="toggleWishlist(productsService.productDetails)"
+    class="p-4 rounded-2xl bg-gray-50 border border-gray-100 transition-colors shadow-sm active:scale-95"
+    [class.text-red-500]="isInWishlist(productsService.productDetails)"
+    [class.text-gray-400]="!isInWishlist(productsService.productDetails)"
+    [class.hover:text-red-500]="!isInWishlist(productsService.productDetails)"
+  >
+    <i
+      class="text-xl transition-all duration-300"
+      [class.fas]="isInWishlist(productsService.productDetails)"
+      [class.far]="!isInWishlist(productsService.productDetails)"
+      [class.fa-heart]="true"
+    ></i>
+  </button>
+}
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="container mx-auto px-5">
+    <app-related-products/>
+  </div>
+
+</section>
+}

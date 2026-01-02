@@ -1,0 +1,75 @@
+
+
+
+
+<div class="bg-white group overflow-hidden relative main-card-hover h-full flex flex-col rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500">
+  
+  <div class="relative overflow-hidden aspect-square bg-gray-50 flex items-center justify-center p-4">
+    <a [routerLink]="['/details' , prod._id , prod.slug]" class="block w-full h-full">
+      <img
+        #currentImage
+        appImagePlaceholder
+        class="w-full h-full object-contain mix-blend-multiply transform group-hover:scale-110 duration-700 transition-transform"
+        [src]="prod.imageCover"
+        [alt]="prod.title"
+      />
+    </a>
+
+    <button (click)="toggleWishlist(prod)" class="absolute top-4 right-4 bg-white/80 backdrop-blur-sm p-3 rounded-full shadow-md translate-y-[-150%] group-hover:translate-y-0 duration-500 hover:bg-red-50 hover:text-red-500 transition-all cursor-pointer">
+      <i class="far fa-heart text-xl"
+      [class.text-red-500]="isInWishlist(prod)"
+    [class.fas]="isInWishlist(prod)"
+    >
+
+        
+      </i>
+
+    </button>
+
+
+
+
+
+    
+  </div>
+
+  <div class="p-5 grow flex flex-col">
+    <div class="mb-2 flex justify-between items-start">
+      <span class="text-2xs font-bold uppercase tracking-widest text-main-500 bg-main-50 px-2 py-1 rounded-md">
+        {{prod.category.name}} </span>
+      <div class="flex items-center gap-1 text-raiting font-bold text-sm">
+        <i class="fas fa-star text-xs"></i>
+        {{prod.ratingsAverage}}
+      </div>
+    </div>
+
+    <h3 class="text-gray-800 font-bold text-md mb-2 line-clamp-1 group-hover:text-main-600 transition-colors">
+      {{prod.title}}
+    </h3>
+
+    <p class="text-gray-500 text-xs leading-relaxed mb-4 line-clamp-2">
+      {{prod.description}}
+    </p>
+
+    <div class="mt-auto pt-4 border-t border-gray-50 flex flex-col gap-3">
+      <div class="flex items-baseline gap-1">
+        <span class="text-xl font-black text-gray-900">{{prod.price}}</span>
+        <span class="text-xs font-bold text-main-600 uppercase">EGP</span>
+      </div>
+
+      <button 
+        [disabled]="isLoading"
+        (click)="addToCart(prod._id)" 
+        class="w-full btn-main rounded-xl! py-3 flex items-center justify-center gap-2 group/btn relative overflow-hidden">
+        
+        @if (isLoading) {
+          <i class="fas fa-spinner fa-spin"></i>
+          <span class="text-sm font-bold tracking-wide">Processing...</span>
+        } @else {
+          <i class="fas fa-shopping-basket text-sm group-hover/btn:-translate-y-1 transition-transform"></i>
+          <span class="text-sm font-bold tracking-wide">Add To Cart</span>
+        }
+      </button>
+    </div>
+  </div>
+</div>

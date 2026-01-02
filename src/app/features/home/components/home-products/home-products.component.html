@@ -1,0 +1,22 @@
+<section class="px-20 py-10">
+  <app-section-header [title]="'common products'"/>
+
+  @if(!productsService.allProducts()){
+    <app-loading-spinner/>
+  } @else {
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      
+@for (prod of (productsService.allProducts()! | filterItems : searchText : ['title', '_id'] 
+      | slice:0:8); track prod._id) {
+      <app-card-products [prod]="prod"/>
+
+
+
+      } @empty {
+        <div class="col-span-full text-center py-10 text-gray-400">
+          No products found for "{{searchText}}"
+        </div>
+      }
+    </div>
+  }
+</section>

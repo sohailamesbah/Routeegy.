@@ -1,0 +1,22 @@
+@defer(on idle ; hydrate on idle){
+     <app-main-slider/>
+
+}@placeholder {
+    <div class="h-[400px] w-full bg-gray-100 animate-pulse rounded-lg"></div>
+}
+
+@defer (on idle) {
+     <app-categories-slider/>
+
+}@placeholder {
+    <div class="h-56 w-full bg-gray-50 animate-pulse my-4"></div>
+}
+
+
+ <div class="my-20 px-20">
+      <input [(ngModel)]=" searchText" type="search" class="main-input shadow-2xl " placeholder="Search By Name Or Id ...">
+     </div>
+     
+     <app-home-products [searchText]="searchText" />
+
+

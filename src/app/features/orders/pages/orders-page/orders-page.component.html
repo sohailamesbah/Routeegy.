@@ -1,0 +1,89 @@
+
+
+
+<div class="container mx-auto p-6 min-h-screen bg-gray-50">
+  <h1 class="text-3xl font-bold text-gray-800 mb-8 border-b pb-4">My Orders History</h1>
+
+  @if (orderService.userOrders && orderService.userOrders.length > 0) {
+    <div class="space-y-8">
+      @for (order of orderService.userOrders; track order._id) {
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100">
+          
+          <div class="bg-gray-800 p-4 text-white flex justify-between items-center">
+            <p class="font-mono text-sm">Order ID: {{order._id}}</p>
+            <p class="text-sm">{{order.createdAt | date:'short'}}</p>
+          </div>
+
+          <div class="p-4 grid grid-cols-1 md:grid-cols-3 gap-4 border-b bg-gray-50">
+            <div>
+              <span class="text-2xs uppercase font-bold text-gray-400">Customer</span>
+              <p class="text-sm font-semibold">{{order.user.name}}</p>
+            </div>
+            <div>
+              <span class="text-2xs uppercase font-bold text-gray-400">Email</span>
+              <p class="text-sm">{{order.user.email}}</p>
+            </div>
+            <div>
+              <span class="text-2xs uppercase font-bold text-gray-400">Phone</span>
+              <p class="text-sm">{{order.shippingAddress.phone}}</p>
+            </div>
+            <div>
+              <span class="text-2xs uppercase font-bold text-gray-400">City</span>
+              <p class="text-sm">{{order.shippingAddress.city}}</p>
+            </div>
+
+            <div>
+              <span class="text-2xs uppercase font-bold text-gray-400">Details</span>
+              <p class="text-sm">{{order.shippingAddress.details}}</p>
+            </div>
+
+
+
+
+
+
+
+          </div>
+
+          <div class="p-4">
+            @for (item of order.cartItems; track item._id) {
+              <div class="flex justify-between items-center py-2 border-b last:border-0">
+                <div class="flex items-center gap-3">
+                  <img [src]="item.product.imageCover" class="w-12 h-12 object-contain border rounded">
+                  <span class="text-sm text-gray-700">{{item.product.title}} (x{{item.count}})</span>
+                </div>
+                <span class="font-semibold text-sm">{{item.price}} EGP</span>
+              </div>
+            }
+          </div>
+
+          <div class="p-4 bg-white text-right">
+            <span class="text-gray-500 text-sm">Order Subtotal: </span>
+            <span class="font-bold text-main">{{order.totalOrderPrice}} EGP</span>
+          </div>
+        </div>
+      }
+
+      <div class="mt-12 p-6 bg-white rounded-xl shadow-lg border-2 border-main border-dashed">
+        <div class="flex flex-col items-center gap-4">
+          
+          <div class="text-center">
+            <p class="text-gray-600 uppercase text-xs font-bold tracking-widest">Total of All Orders</p>
+            <p class="text-4xl font-black text-main">
+               {{ calculateAllOrdersTotal() }} EGP
+            </p>
+          </div>
+
+          <button class="btn-main md:w-auto bg-main text-white px-12 py-4 rounded-xl font-bold text-xl hover:bg-purple-700 transition-all shadow-xl">
+             Payment Cash
+          </button>
+        </div>
+      </div>
+
+    </div>
+  } @else {
+    <div class="text-center py-20 bg-white rounded-xl shadow">
+       <p class="text-gray-400 text-lg">You haven't placed any orders yet.</p>
+    </div>
+  }
+</div>

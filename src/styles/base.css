@@ -1,0 +1,45 @@
+.body{
+    background-image: url("/images/light-patten.svg");
+}
+
+
+
+
+
+@layer components {
+    .btn-main {
+        @apply bg-main-500 px-6 py-2.5 rounded-full text-white font-medium hover:bg-main-600 hover:shadow-lg transition-all duration-300 active:scale-95 disabled:opacity-50;
+    }
+
+    .active-link {
+        @apply text-main-600 bg-main-100/80 font-bold shadow-sm;
+    }
+
+    .main-card-hover {
+        @apply hover:shadow-2xl transition-all duration-500 border border-gray-100 hover:border-main-300 rounded-2xl overflow-hidden;
+    }
+
+    .nav-btn {
+    @apply px-5 py-2 text-sm font-semibold text-gray-600 rounded-full transition-all duration-300 hover:text-main-500 hover:bg-main-300;
+}
+}
+
+
+
+
+@layer components {
+  .main-input {
+    @apply block rounded-t-2xl  pb-2.5 pt-6 w-full text-sm text-heading 
+           bg-gray-50 border-0 border-b-2 border-gray-200 appearance-none focus:outline-none focus:ring-0 focus:border-main-500 
+           transition-all duration-300 ease-in-out
+  }
+}
+
+
+@layer components {
+  .main-layout {
+    @apply absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-left start-2.5 
+  }
+}
+
+
